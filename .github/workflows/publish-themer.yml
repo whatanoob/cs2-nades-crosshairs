@@ -1,0 +1,37 @@
+# Publishes the CS2 Syntax Highlighting Themer and the syntax file it opens to GitHub Pages
+name: Publish themer
+
+on:
+  push:
+    branches: [main]
+  # Adds a button to run this by hand from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}cs2-syntax-highlighting-themer/
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the files to publish
+        run: |
+          mkdir _site
+          cp -r "Sublime Text Syntax Highlighting/cs2-syntax-highlighting-themer" _site/
+          cp "Sublime Text Syntax Highlighting/cs2_syntax.tmLanguage" _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -5,7 +5,7 @@
 - [CS2CrosshairExtractor.ps1](CS2CrosshairExtractor.ps1) (copy contents and save as a .ps1 file)
     - Turns a crosshair code into a config file (also available as a [web app](https://whatanoob.github.io/cs2-crosshair-cfg-generator/), which is gonna be more feature rich anyway).
 - [Sublime Text Syntax Highlighting](Sublime%20Text%20Syntax%20Highlighting)
-    - To make CS2 config files more readable. Pick your own colours with the [CS2 Syntax Highlighting Themer](https://whatanoob.github.io/cs2-nades-crosshairs/Sublime%20Text%20Syntax%20Highlighting/cs2-syntax-highlighting-themer/).
+    - To make CS2 config files more readable. Pick your own colours with the [CS2 Syntax Highlighting Themer](https://whatanoob.github.io/cs2-nades-crosshairs/cs2-syntax-highlighting-themer/).
 
 Want to send me money? By all means:
 
