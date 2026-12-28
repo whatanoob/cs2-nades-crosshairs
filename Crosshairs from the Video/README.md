@@ -4,7 +4,7 @@
 2. Copy everything in it into `my_cfgs\crosshairs\` in your CS2 `cfg` folder (or wherever you like, but then adjust the paths in the files). If you already have your own `Default.cfg` there, don't overwrite it.
 3. Save your regular crosshair as `Default.cfg` in `crosshairs`. The one here is just a placeholder.
 
-**Using a different resolution?** Copy the `1440p` files anyway, then convert the crosshairs with [this web app](https://whatanoob.github.io/cs2-crosshair-cfg-generator/). Open each map's files there, enter your screen height, and save the converted ones over the originals. The `load_crosshairs.cfg` files work for any resolution.
+**Using a different resolution?** Check [Extra Resolutions (Untested)](Extra%20Resolutions%20%28Untested%29) first. Those were converted from the `1440p` files and haven't been tested in-game, so double-check the lineups. If yours isn't there, open the `1440p` folder in [this web app](https://whatanoob.github.io/cs2-crosshair-cfg-generator/), enter your screen height, and tick the box to also save the files that aren't crosshairs. You'll get a ZIP with everything for your resolution, ready for step 2.
 
 The numbers below match the order in each `load_crosshairs.cfg`.
 
