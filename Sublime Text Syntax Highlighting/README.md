@@ -1,6 +1,6 @@
 # CS2 Config Syntax Highlighting for Sublime Text
 
-Copy [cs2_syntax.tmLanguage](cs2_syntax.tmLanguage) to:
+Copy [cs2_syntax.tmLanguage](cs2_syntax.tmLanguage) and [Mariana.sublime-color-scheme](Mariana.sublime-color-scheme) to:
 
 ```
 %APPDATA%\Sublime Text\Packages\
@@ -8,4 +8,6 @@ Copy [cs2_syntax.tmLanguage](cs2_syntax.tmLanguage) to:
 
 You can also get there from Sublime Text with `Preferences > Browse Packages...`
 
-I made this in April 2024 and last updated the commands in December 2026. Feel free to make a PR if you'd like to improve it.
+The second file has my colours, for Sublime Text's Mariana colour scheme. If you want other colours or use another colour scheme, make your own with the [CS2 Syntax Highlighting Themer](https://whatanoob.github.io/cs2-nades-crosshairs/Sublime%20Text%20Syntax%20Highlighting/cs2-syntax-highlighting-themer/).
+
+Last updated the commands in December 2026.

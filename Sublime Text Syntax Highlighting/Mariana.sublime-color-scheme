@@ -1,0 +1,12 @@
+// CS2 config colours ("From the video") for Sublime Text's Mariana colour scheme.
+// Keep the name Mariana.sublime-color-scheme and put it next to cs2_syntax.tmLanguage.
+// The next line lets the CS2 Syntax Highlighting Themer open this file again.
+// cs2-theme: {"name":"From the video","styles":{"markup.bold.cfg.alias":{"color":"#ee932b","style":"bold"},"variable.alias.cfg.name":{"color":"#ee932b","style":"italic"},"entity.name.function.bind.cfg":{"color":"#d8dee9","style":"bold"},"string.unquoted.message.cfg":{"color":"#e8e8e8"}}}
+{
+	"rules": [
+		{"name":"CS2: The word alias","scope":"source.cfg.cs2 markup.bold.cfg.alias","foreground":"#ee932b","font_style":"bold"},
+		{"name":"CS2: The alias name","scope":"source.cfg.cs2 variable.alias.cfg.name","foreground":"#ee932b","font_style":"italic"},
+		{"name":"CS2: bind and unbind","scope":"source.cfg.cs2 entity.name.function.bind.cfg","foreground":"#d8dee9","font_style":"bold"},
+		{"name":"CS2: The message","scope":"source.cfg.cs2 string.unquoted.message.cfg","foreground":"#e8e8e8"}
+	]
+}

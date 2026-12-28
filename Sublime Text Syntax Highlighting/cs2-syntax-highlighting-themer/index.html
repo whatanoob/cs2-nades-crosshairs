@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 Syntax Highlighting Themer</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>CS2 Syntax Highlighting Themer</h1>
+      <p class="subtitle">Choose how CS2 <code>.cfg</code> files look in Sublime Text.</p>
+    </header>
+
+    <!-- Takes up the page until there's a syntax file, then sits above the editor -->
+    <section id="files" class="panel files" aria-label="Your files">
+      <p class="files-intro"><strong>Drop your files here</strong>, or choose them:</p>
+      <div class="file-slots">
+        <div class="file-slot">
+          <div>
+            <h2>1. Syntax file</h2>
+            <p id="grammar-status" class="hint" role="status" aria-live="polite"></p>
+          </div>
+          <button type="button" id="grammar-btn" class="secondary-btn">Open syntax file…</button>
+        </div>
+        <div class="file-slot">
+          <div>
+            <h2>2. Theme file (optional)</h2>
+            <p id="theme-file-status" class="hint" role="status" aria-live="polite"></p>
+          </div>
+          <button type="button" id="theme-open" class="secondary-btn">Open theme file…</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="main" class="layout" hidden>
+      <!-- Left column: colours and styles -->
+      <section class="panel" aria-labelledby="styles-heading">
+        <div class="scheme-row">
+          <div class="field-group">
+            <label for="scheme">Your Sublime Text colour scheme</label>
+            <select id="scheme" class="select" aria-describedby="scheme-hint"></select>
+          </div>
+          <div id="custom-scheme" class="field-group" hidden>
+            <label for="scheme-name">Its name</label>
+            <input id="scheme-name" type="text" maxlength="80" placeholder="e.g. Dracula" autocomplete="off" spellcheck="false" aria-describedby="scheme-hint">
+          </div>
+          <label id="custom-dark" class="check-row" hidden>
+            <input type="checkbox" id="scheme-dark" checked>
+            <span>Dark background</span>
+          </label>
+        </div>
+        <p id="scheme-hint" class="hint"></p>
+
+        <div class="styles-head">
+          <h2>Themes</h2>
+          <button type="button" id="themes-toggle" class="link-btn" aria-expanded="true" aria-controls="themes-panel">Hide ▴</button>
+        </div>
+        <div id="themes-panel" class="themes-panel">
+          <ul id="theme-list" class="theme-list" aria-label="Themes"></ul>
+          <form id="theme-save" class="theme-save">
+            <input id="theme-name" type="text" maxlength="40" placeholder="Theme name" autocomplete="off" spellcheck="false" aria-label="Theme name">
+            <input id="theme-description" type="text" maxlength="60" placeholder="Description (optional)" autocomplete="off" aria-label="Theme description, optional">
+            <button type="submit" class="secondary-btn small-btn">Save current</button>
+          </form>
+          <p class="hint">Saved in this browser. Same name replaces.</p>
+        </div>
+        <p id="theme-status" class="hint" role="status" aria-live="polite"></p>
+
+        <div class="styles-head">
+          <h2 id="styles-heading">Colours and styles</h2>
+        </div>
+        <div id="groups" class="groups"></div>
+      </section>
+
+      <!-- Right column (or below on narrow screens): preview and download -->
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="label-row">
+          <h2 id="preview-heading">Preview</h2>
+          <div class="inline-actions">
+            <button type="button" id="sample-btn" class="secondary-btn" disabled>Reset to example</button>
+            <button type="button" id="cfg-btn" class="secondary-btn">Open a .cfg…</button>
+          </div>
+        </div>
+        <p id="preview-status" class="hint" role="status" aria-live="polite">Click a word to find its category. You can also type or paste here.</p>
+
+        <div id="editor" class="editor">
+          <div class="editor-inner">
+            <pre id="code" class="code" aria-hidden="true"></pre>
+            <textarea id="code-input" class="code code-input" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Example config to preview"></textarea>
+          </div>
+        </div>
+
+        <div class="save-section">
+          <div class="save-buttons">
+            <button type="button" id="download-btn" class="primary-btn">Download theme</button>
+            <button type="button" id="download-grammar-btn" class="secondary-btn">Download syntax file</button>
+          </div>
+          <p id="save-status" class="hint" role="status" aria-live="polite"></p>
+          <ol class="steps">
+            <li>In Sublime Text, open <strong>Preferences &gt; Browse Packages…</strong></li>
+            <li>Put <code>cs2_syntax.tmLanguage</code><span class="with-theme"> and <code id="file-name"></code></span> in that folder.</li>
+          </ol>
+          <p class="hint with-theme">Keep both file names exactly as they are. To undo it, delete the theme file.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="grammar-file" accept=".tmLanguage,.xml" hidden>
+  <input type="file" id="theme-file" accept=".sublime-color-scheme,.json" hidden>
+  <input type="file" id="cfg-file" accept=".cfg,.txt,text/plain" hidden>
+
+  <script src="./theme-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
